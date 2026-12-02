@@ -1,6 +1,7 @@
 # device-info
 
-muestra el idioma, pais y moneda del dispositivo android o iphone
+Displays the language, country, and currency of the Android or iPhone device
+Node version: v22.19.0
 
 ## Install
 
@@ -36,6 +37,18 @@ npx cap sync
 ### getInfo()
 
 ```typescript
+
+import { DeviceInfo } from '@luismiguelbravo/device-info';
+import { Capacitor } from '@capacitor/core';
+
+async getInfo() {
+    if (Capacitor.isNativePlatform()){
+        info = await DeviceInfo.getInfo();
+    }
+    return info;
+};
+
+
 getInfo() => Promise<{ language: string; country: string; currency: string; identifier: string; }>
 ```
 
