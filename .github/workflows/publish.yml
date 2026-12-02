@@ -33,12 +33,6 @@ jobs:
           CYPRESS_INSTALL_BINARY: '0'
           PUPPETEER_SKIP_DOWNLOAD: 'true'
 
-      - name: Sync library version
-        run: npm pkg set --prefix src/lib/picker version="$(npm pkg get version | tr -d '"')"
-
-      - name: Build library
-        run: npm run build
-
       - name: Publish to npm
         run: |
           package_version=$(node -p 'require("./package.json").version')
@@ -47,6 +41,5 @@ jobs:
           else
             npm publish --access public --provenance
           fi
-        working-directory: ./dist # O la ruta exacta donde se genera tu build compilada
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
