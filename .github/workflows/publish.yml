@@ -35,6 +35,11 @@ jobs:
 
       - name: Publish to npm
         run: |
+          if [[ -z "$NODE_AUTH_TOKEN" ]]; then
+            echo "::error::NPM_TOKEN is missing. Add it as a GitHub Actions repository or environment secret."
+            exit 1
+          fi
+
           package_version=$(node -p 'require("./package.json").version')
           if [[ "$package_version" == *-* ]]; then
             npm publish --access public --provenance --tag next
