@@ -1,5 +1,5 @@
 {
-  "name": "device-info",
+  "name": "@luismiguelbravo/device-info",
   "version": "0.0.1",
   "description": "muestra el idioma, pais y moneda del dispositivo android o iphone",
   "main": "dist/plugin.cjs.js",
